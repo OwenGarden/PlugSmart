@@ -8,7 +8,9 @@ import retrofit2.http.Query
  *
  * It returns the half-hourly Agile prices for North Scotland (region "P").
  * The API is public, so no API key or sign-in is needed.
- * Docs: https://developer.octopus.energy/docs/api/
+ *
+ * Reference: Octopus Energy (no date) Octopus Energy API documentation.
+ * Available at: https://developer.octopus.energy/docs/api/ (Accessed: 10 November 2026).
  */
 interface OctopusApi {
 

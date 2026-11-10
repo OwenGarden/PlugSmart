@@ -64,6 +64,7 @@ class TodayViewModel(
                 _uiState.update { current ->
                     current.copy(
                         isLoading = false,
+                        hasError = slots.isEmpty(), // nothing came back, so offer Retry
                         slots = slots,
                         currentIndex = nowIndex,
                         averagePence = slots.map { it.pricePence }.average(),
@@ -136,6 +137,7 @@ class TodayViewModel(
         /**
          * Tells Compose how to build this ViewModel, because it needs the repository
          * passed in. The repositories come from the AppContainer in PlugSmartApplication.
+         * (Same Android Basics with Compose pattern referenced in AppContainer.kt.)
          */
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {

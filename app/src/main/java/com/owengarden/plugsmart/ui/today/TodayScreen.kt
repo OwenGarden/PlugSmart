@@ -80,9 +80,11 @@ fun TodayScreen(
 
 /**
  * Stateless layout for the Today screen, top to bottom:
- * 1. Right now   – current price and whether to plug in
- * 2. Best time   – cheapest 3 hours left today
- * 3. Chart       – the whole day at a glance
+ * 1. Status      – when prices were updated, or an offline banner
+ * 2. Power on    – what is being used (only while the power button is on)
+ * 3. Right now   – current price and whether to plug in
+ * 4. Best time   – cheapest 3 hours left today
+ * 5. Chart       – the whole day at a glance
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -147,7 +149,7 @@ fun TodayContent(
         // Nothing to show yet: a spinner while loading, or an error with a Retry button.
         if (uiState.slots.isEmpty()) {
             LoadingOrError(
-                isLoading = uiState.isLoading,
+                hasError = uiState.hasError,
                 onRetry = onRetry,
                 modifier = Modifier
                     .fillMaxSize()
@@ -243,9 +245,9 @@ private fun StatusLine(lastUpdated: String?, isOffline: Boolean, offlineDate: St
 
 /** Full-screen spinner, or an error message with a Retry button if loading failed. */
 @Composable
-private fun LoadingOrError(isLoading: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
+private fun LoadingOrError(hasError: Boolean, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier = modifier.padding(24.dp), contentAlignment = Alignment.Center) {
-        if (isLoading) {
+        if (!hasError) {
             CircularProgressIndicator()
         } else {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {

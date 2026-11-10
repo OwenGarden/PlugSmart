@@ -12,8 +12,6 @@ data class UsageSession(
     val averagePence: Double?,    // null if no prices covered that time
     val dayAveragePence: Double?
 ) {
-    val isRunning: Boolean get() = endMillis == null
-
     /** How long it lasted, in milliseconds (0 while still running). */
     val durationMillis: Long get() = (endMillis ?: startMillis) - startMillis
 }

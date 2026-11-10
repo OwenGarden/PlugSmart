@@ -3,7 +3,7 @@ package com.owengarden.plugsmart.data
 import java.util.Locale
 
 /**
- * Hard-coded prices, now only used for the Compose previews in Android Studio.
+ * Hard-coded sample prices, used only by the Compose previews in Android Studio.
  * Shaped like a typical Agile day: cheap overnight, most expensive 16:00–19:00.
  */
 object FakePriceData {

@@ -9,8 +9,11 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 /**
  * Creates the app's shared objects once (the API client, the database and the repositories)
- * so every screen uses the same ones. This is simple manual dependency injection,
- * as used in the Android Basics with Compose course.
+ * so every screen uses the same ones. This is simple manual dependency injection.
+ *
+ * Pattern adapted from: Google (no date) Add repository and Manual DI. Android Basics with Compose.
+ * Available at: https://developer.android.com/codelabs/basic-android-kotlin-compose-add-repository
+ * (Accessed: 10 November 2026).
  */
 class AppContainer(context: Context) {
 
