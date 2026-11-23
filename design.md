@@ -8,7 +8,7 @@
 
 **Core functionalities**
 
-- Today's half-hourly prices, colour-coded cheap/normal/expensive, with the current price and the cheapest 3 hours left – *Must 1–2, Should 4*
+- Today's half-hourly prices, colour-coded cheap/normal/expensive, with the current price and the cheapest 3 hours left – *Must 1,2, Should 4*
 - Power button records what was used (defaults or custom text) and the average price paid – *Must 2*
 - History screen lists past sessions, a personal average price, and lets entries be removed – *Should 1, 3*
 - Works offline from prices saved in Room – *Could 6*
