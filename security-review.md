@@ -20,7 +20,7 @@ PlugSmart requests only `INTERNET`, a normal permission with no runtime prompt. 
 | Code shrinking in release | Satisfied – R8 enabled, with keep rules for the API models |
 | Input handling | Satisfied – labels trimmed and limited to 40 characters; Room uses parameterised queries, preventing SQL injection |
 | Minimal exported components | Satisfied – only the launcher activity; components added by WorkManager are protected by system permissions |
-| Code shrinking in release | Satisfied |
+| Private internal storage | Satisfied – no external storage |
 | No sensitive data in logs | Satisfied – no logging of user data |
 
 | Gap / trade-off | Production remediation |
