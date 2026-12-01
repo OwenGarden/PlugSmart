@@ -8,11 +8,12 @@
 
 **Core functionalities**
 
-- Today's half-hourly prices, colour-coded cheap/normal/expensive, with the current price and the cheapest 3 hours left – *Must 1,2, Should 4*
+- Today's half-hourly prices, colour-coded cheap/normal/expensive, with the current price and the cheapest 3 hours left – *Must 1, 2, Should 4*
 - Power button records what was used (defaults or custom text) and the average price paid – *Must 2*
 - History screen lists past sessions, a personal average price, and lets entries be removed – *Should 1, 3*
 - Works offline from prices saved in Room – *Could 6*
 - Downloads prices daily in the background – *Could 7*
+- Light/dark theme toggle – *Could 8*
 - Keeps state on rotation and shows loading, offline and error messages – *Must 3, Should 2, 5*
 
 ## UI/UX Design & The View Layer
@@ -61,7 +62,7 @@ Both screens are scrolling `LazyColumn`s that fill the width, so they work in po
 data class PriceEntity(
     @PrimaryKey val startMillis: Long,
     val endMillis: Long,
-    val pricePence: Double
+    val pricePence: Double         // pence per kWh, including VAT
 )
 
 @Entity(tableName = "usage_sessions")
@@ -70,8 +71,8 @@ data class UsageSessionEntity(
     val label: String,
     val startMillis: Long,
     val endMillis: Long?,          // null while the power is on
-    val averagePence: Double?,
-    val dayAveragePence: Double?
+    val averagePence: Double?,     // average price paid, worked out when turned off
+    val dayAveragePence: Double?   // that day's average, to rate it cheap/normal/expensive
 )
 ```
 
