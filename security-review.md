@@ -16,16 +16,18 @@ PlugSmart requests only `INTERNET`, a normal permission with no runtime prompt. 
 | Guideline | Status |
 |---|---|
 | Minimal permissions | Satisfied – `INTERNET` only |
-| Secure network (HTTPS) | Satisfied |
-| Private internal storage | Satisfied – no external storage |
+| Secure network (HTTPS) | Satisfied – Octopus API uses HTTPS only |
+| Code shrinking in release | Satisfied – R8 enabled, with keep rules for the API models |
 | Input handling | Satisfied – labels trimmed and limited to 40 characters; Room uses parameterised queries, preventing SQL injection |
-| Minimal exported components | Satisfied – only the launcher activity |
+| Minimal exported components | Satisfied – only the launcher activity; components added by WorkManager are protected by system permissions |
 | Code shrinking in release | Satisfied |
+| No sensitive data in logs | Satisfied – no logging of user data |
 
 | Gap / trade-off | Production remediation |
 |---|---|
 | Room database is unencrypted | Encrypt it, e.g. with SQLCipher |
-| `allowBackup="true"` with default rules, so history is included in cloud backups | Exclude the database in `data_extraction_rules.xml`, or disable backup |
+| `allowBackup="true"` with default rules, so history is included in cloud backups | Exclude the database in `data_extraction_rules.xml` and `backup_rules.xml`, or disable backup |
 | Database upgrades wipe history (destructive migration) | Write Room `Migration`s |
 | Tariff code is hard-coded, so the app breaks if Octopus retires it | Look up the current Agile product from the API |
 | No privacy policy | Publish one and complete the Play Data safety form |
+| Usage history is kept forever | Add a retention period or a "Clear all" option |
