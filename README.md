@@ -21,4 +21,4 @@ I acknowledge use of Claude (Anthropic) from https://claude.ai to help me comple
 - To help me generate ideas and/or potential topics for my assessment.
 - To help me create a structured outline for my assessment.
 - To help me improve the wording and/or phrasing in my assessment, and to edit its length.
-- To help in the following ways not covered by the above: setting up Android Studio and Git, generating parts of code for the UI, API and Room data layer, power button and history, WorkManager sync and debugging that errors I had.
+- To help in the following ways not covered by the above: setting up Android Studio and Git, generating parts of code for the UI, API, Room data layer, Power button, History, WorkManager sync, and debugging errors I had.
